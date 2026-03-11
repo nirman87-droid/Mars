@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mars Wrigley Australia — Finance Automation Point of View</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:      #0D1B2A;
+  --navy-mid:  #162336;
+  --navy-lt:   #1E3048;
+  --mars:      #C8102E;
+  --mars-lt:   #E8314E;
+  --mars-dim:  #8C0B20;
+  --mars-pale: #FFF0F2;
+  --steel:     #3A5068;
+  --slate:     #4A6278;
+  --fog:       #F0F4F7;
+  --fog-mid:   #E2EAF0;
+  --fog-dk:    #C8D6E0;
+  --ink:       #0D1B2A;
+  --mist:      #F7FAFB;
+  --white:     #FFFFFF;
+  --gold:      #C9A84C;
+  --gold-dim:  #8A6E2E;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  background: #070E18;
+  color: var(--ink);
+  line-height: 1.65;
+  padding: 32px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* NAV */
+.nav {
+  position: fixed; right: 22px; top: 50%;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 10px; z-index: 300;
+}
+.nav a {
+  width: 7px; height: 7px; border-radius: 50%;
+  border: 1.5px solid rgba(200,16,46,0.5);
+  background: transparent; opacity: 0.5;
+  transition: all .2s;
+}
+.nav a.active, .nav a:hover {
+  background: var(--mars); border-color: var(--mars);
+  opacity: 1; transform: scale(1.5);
+}
+
+.page {
+  min-height: 100vh; position: relative;
+  display: flex; flex-direction: column; overflow: hidden;
+  max-width: 1200px;
+  width: calc(100% - 80px);
+  margin: 0 auto;
+  border-radius: 4px;
+  box-shadow: 0 8px 48px rgba(0,0,0,0.55);
+}
+
+/* SHARED */
+.section-eyebrow {
+  font-size: 9.5px; font-weight: 600;
+  letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--mars); margin-bottom: 10px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-eyebrow::before { content: ''; width: 16px; height: 1px; background: var(--mars); opacity: 0.6; }
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: 400; line-height: 1.18; color: var(--fog);
+}
+.section-title em { font-style: italic; color: var(--mars-lt); }
+
+.page-hdr {
+  padding: 36px 64px 28px; position: relative;
+  border-bottom: 3px solid var(--mars);
+}
+.page-hdr::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--mars), var(--mars-lt) 50%, transparent);
+}
+.page-hdr.dark { background: var(--navy-mid); }
+.page-hdr.dark-lt { background: var(--navy-lt); }
+.page-hdr.navy { background: var(--navy); }
+
+.intro-band {
+  padding: 18px 64px; border-bottom: 1px solid var(--fog-mid);
+}
+.intro-band p {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic; font-size: 14px;
+  color: var(--steel); line-height: 1.65; max-width: 860px;
+}
+.intro-band.light { background: var(--fog); }
+.intro-band.white { background: var(--white); }
+.intro-band.dark { background: var(--navy-mid); border-bottom-color: rgba(255,255,255,0.06); }
+.intro-band.dark p { color: rgba(240,244,247,0.52); }
+
+.page-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 64px; background: var(--navy);
+  font-size: 9.5px; letter-spacing: 0.14em;
+  color: rgba(240,244,247,0.28); margin-top: auto;
+}
+.pf-left { display: flex; align-items: center; gap: 10px; }
+.pf-icon {
+  width: 14px; height: 14px;
+  border: 1.5px solid var(--mars); border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+}
+.pf-icon::before { content: ''; width: 5px; height: 5px; background: var(--mars); border-radius: 50%; }
+
+/* ════ PAGE 1 — COVER ════ */
+#p1 { background: var(--navy); }
+.p1-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(200,16,46,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,16,46,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.p1-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 45% at 92% 85%, rgba(200,16,46,0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 35% 35% at 8% 15%, rgba(201,168,76,0.06) 0%, transparent 55%);
+}
+.p1-bar {
+  position: relative; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 28px 64px; border-bottom: 1px solid rgba(200,16,46,0.12);
+}
+.bc-wordmark { display: flex; align-items: center; gap: 14px; }
+.bc-icon {
+  width: 32px; height: 32px;
+  border: 2px solid var(--mars); border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+}
+.bc-icon::before { content: ''; width: 12px; height: 12px; background: var(--mars); border-radius: 50%; }
+.bc-name { font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(240,244,247,0.55); }
+.arm-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mars); opacity: 0.7; display: flex; align-items: center; gap: 8px; }
+.arm-tag::before { content: ''; width: 24px; height: 1px; background: var(--mars); opacity: 0.5; }
+
+.p1-inner {
+  position: relative; z-index: 2; flex: 1;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 52px 64px 48px;
+}
+.pov-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--mars); display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+}
+.pov-label::after { content: ''; flex: 0 0 40px; height: 1px; background: var(--mars); opacity: 0.5; }
+.p1-headline {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(36px, 5.2vw, 68px); font-weight: 400; line-height: 1.06;
+  color: var(--fog); max-width: 700px; margin-bottom: 28px;
+}
+.p1-headline em { font-style: italic; color: var(--mars-lt); }
+.p1-context {
+  max-width: 580px; border-left: 2px solid var(--mars);
+  padding: 14px 20px; margin-bottom: 28px;
+  background: rgba(200,16,46,0.06);
+}
+.p1-context p { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 14px; color: rgba(240,244,247,0.62); line-height: 1.65; }
+
+.p1-criteria-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 28px; }
+.crit-pill {
+  display: flex; align-items: center; gap: 7px;
+  padding: 5px 12px;
+  background: rgba(200,16,46,0.08); border: 1px solid rgba(200,16,46,0.22);
+  border-radius: 3px; font-size: 10.5px; font-weight: 500;
+  color: rgba(240,244,247,0.65);
+}
+.crit-pill-num { font-family: 'Bebas Neue', sans-serif; font-size: 14px; line-height: 1; color: var(--mars-lt); }
+
+.p1-recipient { font-size: 12px; font-weight: 300; color: rgba(240,244,247,0.38); line-height: 2.1; }
+.p1-recipient strong { display: block; font-size: 15px; font-weight: 500; color: rgba(240,244,247,0.72); }
+.p1-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(200,16,46,0.1); padding-top: 20px; margin-top: 24px; }
+.p1-pg { font-size: 10px; letter-spacing: 0.2em; color: rgba(240,244,247,0.22); }
+
+/* ════ PAGE 2 — PROBLEM ════ */
+#p2 { background: var(--mist); }
+.ctx-band {
+  background: var(--navy-lt); padding: 15px 64px;
+  display: flex; gap: 26px; align-items: center;
+}
+.ctx-s { display: flex; flex-direction: column; gap: 2px; }
+.ctx-n { font-family: 'Bebas Neue', sans-serif; font-size: 29px; line-height: 1; color: var(--mars-lt); letter-spacing: 0.04em; }
+.ctx-l { font-size: 10px; font-weight: 400; color: rgba(240,244,247,0.42); }
+.ctx-div { width: 1px; background: rgba(200,16,46,0.18); align-self: stretch; }
+
+.ops-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 3px; flex: 1; padding: 3px 64px 3px; background: var(--fog-dk);
+}
+.op-card {
+  background: var(--white); padding: 22px 24px 18px;
+  position: relative; animation: slideIn .5s ease both; display: flex; flex-direction: column;
+}
+.op-card:nth-child(1){animation-delay:0s} .op-card:nth-child(2){animation-delay:.07s}
+.op-card:nth-child(3){animation-delay:.14s} .op-card:nth-child(4){animation-delay:.21s}
+.op-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; }
+.op-card:nth-child(1)::before{background:var(--mars)} .op-card:nth-child(2)::before{background:var(--mars-dim)}
+.op-card:nth-child(3)::before{background:var(--steel)} .op-card:nth-child(4)::before{background:var(--slate)}
+.op-num {
+  font-family: 'Bebas Neue', sans-serif; font-size: 38px; line-height: 1;
+  position: absolute; top: 12px; right: 16px;
+  color: var(--mars); opacity: 0.08; pointer-events: none;
+}
+.op-card:nth-child(3) .op-num, .op-card:nth-child(4) .op-num { color: var(--steel); }
+.op-label { font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mars); margin-bottom: 4px; }
+.op-card:nth-child(2) .op-label{color:var(--mars-dim)} .op-card:nth-child(3) .op-label{color:var(--steel)} .op-card:nth-child(4) .op-label{color:var(--slate)}
+.op-title { font-family: 'DM Serif Display', serif; font-size: 16px; font-weight: 400; line-height: 1.25; color: var(--navy); margin-bottom: 10px; }
+.op-body { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; }
+.op-col-label { font-size: 8.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--slate); margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid var(--fog-mid); }
+.op-list { list-style: none; padding: 0; }
+.op-list li { font-size: 11px; color: #3A5068; padding: 2px 0 2px 12px; position: relative; line-height: 1.45; }
+.op-list li::before { content: '–'; position: absolute; left: 0; color: var(--mars); font-size: 10px; }
+.op-crit {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 9px; padding: 3px 9px;
+  background: rgba(200,16,46,0.06); border: 1px solid rgba(200,16,46,0.16); border-radius: 2px;
+  font-size: 8.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mars);
+}
+.op-impact { background: var(--fog); border-top: 1px solid var(--fog-mid); padding: 6px 10px; margin: 8px -24px -18px; }
+.op-impact-lbl { font-size: 8px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mars); margin-bottom: 3px; }
+.op-impact ul { list-style: none; display: flex; flex-wrap: wrap; gap: 3px 12px; }
+.op-impact ul li { font-size: 10.5px; color: var(--slate); padding-left: 10px; position: relative; }
+.op-impact ul li::before { content: '↓'; position: absolute; left: 0; color: var(--mars); font-size: 9px; }
+
+/* ════ PAGE 3 — WINNING CRITERIA ════ */
+#p3 { background: var(--navy); }
+.crit-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 3px; padding: 3px 64px 3px; flex: 1;
+}
+.cc {
+  background: var(--navy-mid); padding: 22px 20px 18px;
+  position: relative; display: flex; flex-direction: column;
+  border-top: 3px solid; animation: fadeUp .5s ease both;
+}
+.cc:nth-child(1){border-top-color:var(--mars);animation-delay:0s}
+.cc:nth-child(2){border-top-color:var(--mars-dim);animation-delay:.06s}
+.cc:nth-child(3){border-top-color:#A0102A;animation-delay:.12s}
+.cc:nth-child(4){border-top-color:var(--steel);animation-delay:.18s}
+.cc:nth-child(5){border-top-color:var(--slate);animation-delay:.24s}
+.cc:nth-child(6){border-top-color:var(--gold-dim);animation-delay:.30s}
+
+.cc-ghost {
+  font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 1;
+  position: absolute; bottom: 6px; right: 10px;
+  color: rgba(200,16,46,0.08); pointer-events: none;
+}
+.cc:nth-child(4) .cc-ghost,.cc:nth-child(5) .cc-ghost{color:rgba(58,80,104,0.1)}
+.cc:nth-child(6) .cc-ghost{color:rgba(201,168,76,0.08)}
+
+.cc-idx { font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mars); margin-bottom: 6px; }
+.cc:nth-child(2) .cc-idx{color:var(--mars-dim)} .cc:nth-child(3) .cc-idx{color:#C0354E}
+.cc:nth-child(4) .cc-idx{color:var(--steel)} .cc:nth-child(5) .cc-idx{color:var(--slate)} .cc:nth-child(6) .cc-idx{color:var(--gold-dim)}
+
+.cc-title { font-family: 'DM Serif Display', serif; font-size: 15.5px; font-weight: 400; line-height: 1.25; color: var(--fog); margin-bottom: 8px; }
+.cc-why { font-size: 11px; color: rgba(240,244,247,0.45); line-height: 1.55; margin-bottom: 11px; font-style: italic; }
+.cc-conds { list-style: none; padding: 0; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 9px; flex: 1; }
+.cc-conds li { font-size: 10.5px; color: rgba(240,244,247,0.6); padding: 3px 0 3px 14px; position: relative; line-height: 1.45; }
+.cc-conds li::before { content: '→'; position: absolute; left: 0; font-size: 9px; top: 4px; }
+.cc:nth-child(1) .cc-conds li::before{color:var(--mars-lt)} .cc:nth-child(2) .cc-conds li::before{color:var(--mars)}
+.cc:nth-child(3) .cc-conds li::before{color:#E8314E} .cc:nth-child(4) .cc-conds li::before{color:var(--steel);opacity:.8}
+.cc:nth-child(5) .cc-conds li::before{color:var(--slate);opacity:.8} .cc:nth-child(6) .cc-conds li::before{color:var(--gold);opacity:.7}
+
+.cc-verdict {
+  margin-top: 11px; padding: 6px 10px; border-radius: 3px;
+  font-size: 10px; font-weight: 600; font-style: italic; line-height: 1.4; letter-spacing: 0.04em;
+}
+.cc:nth-child(1) .cc-verdict{background:rgba(200,16,46,0.12);color:rgba(232,49,78,.85);border:1px solid rgba(200,16,46,.2)}
+.cc:nth-child(2) .cc-verdict{background:rgba(140,11,32,0.14);color:rgba(200,80,100,.85);border:1px solid rgba(140,11,32,.22)}
+.cc:nth-child(3) .cc-verdict{background:rgba(200,16,46,0.1);color:rgba(232,49,78,.75);border:1px solid rgba(200,16,46,.16)}
+.cc:nth-child(4) .cc-verdict{background:rgba(58,80,104,0.18);color:rgba(150,180,200,.75);border:1px solid rgba(58,80,104,.28)}
+.cc:nth-child(5) .cc-verdict{background:rgba(74,98,120,0.18);color:rgba(150,175,200,.75);border:1px solid rgba(74,98,120,.24)}
+.cc:nth-child(6) .cc-verdict{background:rgba(201,168,76,0.1);color:rgba(201,168,76,.75);border:1px solid rgba(201,168,76,.2)}
+
+.crit-footer-band {
+  background: var(--mars-dim); padding: 15px 64px;
+  display: flex; align-items: center; gap: 16px;
+}
+.cfb-icon {
+  width: 28px; height: 28px; flex-shrink: 0;
+  border: 1.5px solid rgba(240,244,247,0.3); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: rgba(240,244,247,0.65);
+}
+.cfb-text {
+  font-family: 'DM Serif Display', serif; font-style: italic; font-size: 13.5px;
+  color: rgba(240,244,247,0.75); line-height: 1.55;
+}
+
+/* ════ PAGE 4 — SOLUTION ════ */
+#p4 { background: var(--fog); }
+.sol-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 3px; padding: 3px 64px 0; background: var(--fog-dk);
+}
+.sc {
+  background: var(--white); padding: 22px 20px 18px;
+  position: relative; display: flex; flex-direction: column;
+  animation: fadeUp .5s ease both;
+}
+.sc:nth-child(1){animation-delay:0s} .sc:nth-child(2){animation-delay:.09s} .sc:nth-child(3){animation-delay:.18s}
+.sc::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; }
+.sc:nth-child(1)::before{background:var(--mars)} .sc:nth-child(2)::before{background:var(--steel)} .sc:nth-child(3)::before{background:var(--gold)}
+.sc-num { font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 1; position: absolute; bottom: 12px; right: 14px; opacity: 0.06; pointer-events: none; color: var(--mars); }
+.sc:nth-child(2) .sc-num{color:var(--steel)} .sc:nth-child(3) .sc-num{color:var(--gold)}
+.sc-lbl { font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mars); margin-bottom: 4px; }
+.sc:nth-child(2) .sc-lbl{color:var(--steel)} .sc:nth-child(3) .sc-lbl{color:var(--gold-dim)}
+.sc-title { font-family: 'DM Serif Display', serif; font-size: 17px; font-weight: 400; line-height: 1.2; color: var(--navy); margin-bottom: 9px; }
+.sc-desc { font-size: 11.5px; color: var(--slate); line-height: 1.6; margin-bottom: 11px; flex: 1; }
+.sc-feats { list-style: none; padding: 0; border-top: 1px solid var(--fog-mid); padding-top: 9px; margin-bottom: 11px; }
+.sc-feats li { font-size: 10.5px; color: #3A5068; padding: 2px 0 2px 13px; position: relative; line-height: 1.45; }
+.sc-feats li::before { content: '→'; position: absolute; left: 0; color: var(--mars); font-size: 9px; top: 3px; }
+.sc:nth-child(2) .sc-feats li::before{color:var(--steel)} .sc:nth-child(3) .sc-feats li::before{color:var(--gold-dim)}
+.sc-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
+.stag {
+  font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 2px;
+  background: rgba(200,16,46,0.07); border: 1px solid rgba(200,16,46,0.18); color: var(--mars);
+}
+.stag.steel{background:rgba(58,80,104,0.07);border-color:rgba(58,80,104,.18);color:var(--steel)}
+.stag.gold{background:rgba(201,168,76,0.07);border-color:rgba(201,168,76,.18);color:var(--gold-dim)}
+
+.arch-strip { background: var(--navy-mid); padding: 16px 64px; margin: 3px 0 0; }
+.arch-lbl { font-size: 9px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(200,16,46,0.7); margin-bottom: 9px; }
+.arch-flow { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.arch-node {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(200,16,46,0.16); border-radius: 3px;
+  padding: 6px 11px; font-size: 10.5px; color: rgba(240,244,247,0.62); white-space: nowrap;
+}
+.arch-node.hi { background: rgba(200,16,46,0.14); border-color: rgba(200,16,46,0.36); color: rgba(240,244,247,0.9); }
+.arch-arr { font-size: 11px; color: rgba(200,16,46,0.32); flex-shrink: 0; }
+
+.p4-bot { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3px; margin: 3px 64px 0; }
+.why-band { background: var(--mars-dim); padding: 20px 24px; }
+.why-tag { font-size: 9px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(240,244,247,0.48); margin-bottom: 11px; }
+.why-item { display: flex; gap: 9px; align-items: flex-start; margin-bottom: 8px; }
+.why-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--mars-lt); flex-shrink: 0; margin-top: 6px; }
+.why-txt { font-size: 11.5px; color: rgba(240,244,247,0.7); line-height: 1.5; }
+.cta-band { background: var(--navy-mid); padding: 20px 24px; display: flex; flex-direction: column; justify-content: center; }
+.cta-q { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 14px; color: rgba(240,244,247,0.78); line-height: 1.6; margin-bottom: 15px; }
+.cta-a { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mars-lt); border-bottom: 1px solid rgba(200,16,46,0.38); padding-bottom: 2px; display: inline-block; }
+
+/* ════ PAGE 5 — ROADMAP ════ */
+#p5 { background: var(--mist); }
+.p5-hdr { background: var(--navy); padding: 28px 64px 22px; border-bottom: 3px solid var(--mars); position: relative; }
+.p5-hdr::before { content: ''; position: absolute; left: 0; top: 0; width: 4px; height: 100%; background: var(--mars); }
+.p5-ey { font-size: 9.5px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mars); opacity: 0.8; margin-bottom: 4px; }
+.p5-ti { font-family: 'DM Serif Display', serif; font-size: clamp(19px, 2.6vw, 27px); font-weight: 400; color: var(--fog); line-height: 1.2; }
+.p5-su { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 13px; color: rgba(200,16,46,0.7); margin-top: 3px; }
+
+.p5-wrap { flex: 1; padding: 16px 64px 0; overflow-x: auto; }
+.p5-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 11px; }
+.p5-tbl thead tr { background: var(--navy-lt); }
+.p5-tbl thead th {
+  padding: 8px 10px; font-size: 8px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--mars); opacity: 0.8; border-bottom: 2px solid var(--mars);
+  white-space: nowrap; vertical-align: bottom;
+}
+.p5-tbl thead th:first-child { border-left: 3px solid var(--mars); padding-left: 12px; }
+.p5-tbl tbody tr { transition: background .15s; }
+.p5-tbl tbody tr:hover { background: rgba(200,16,46,0.04); }
+.p5-tbl tbody td { padding: 9px 10px; vertical-align: top; line-height: 1.45; color: var(--steel); border-bottom: 1px solid var(--fog-mid); }
+.p5-tbl tbody td:first-child { border-left: 3px solid transparent; padding-left: 12px; }
+.p5-tbl tbody tr:nth-child(1) td:first-child{border-left-color:var(--mars)}
+.p5-tbl tbody tr:nth-child(2) td:first-child{border-left-color:var(--mars-dim)}
+.p5-tbl tbody tr:nth-child(3) td:first-child{border-left-color:var(--mars-dim)}
+.p5-tbl tbody tr:nth-child(4) td:first-child{border-left-color:var(--steel)}
+.p5-tbl tbody tr:nth-child(5) td:first-child{border-left-color:var(--steel)}
+.p5-tbl tbody tr:nth-child(6) td:first-child{border-left-color:var(--slate)}
+.p5-tbl tbody tr.gb td { border-top: 2px solid rgba(200,16,46,0.18); }
+
+.ph-cell { min-width: 148px; }
+.ph-num { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 3px; background: var(--navy-lt); color: var(--mars); font-size: 9px; font-weight: 600; margin-bottom: 3px; }
+.ph-name { display: block; font-family: 'DM Serif Display', serif; font-size: 13px; color: var(--navy); line-height: 1.3; margin-top: 2px; }
+.ph-time { display: block; font-size: 8.5px; font-weight: 600; letter-spacing: 0.08em; color: var(--mars); text-transform: uppercase; margin-top: 2px; }
+.ph-crit { display: inline-block; font-size: 7.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 7px; border-radius: 2px; margin-top: 4px; background: rgba(200,16,46,0.08); border: 1px solid rgba(200,16,46,0.2); color: var(--mars); }
+.focus-cell { font-style: italic; color: var(--slate); font-size: 11px; min-width: 95px; }
+.act-list,.del-list { list-style: none; padding: 0; margin: 0; }
+.act-list li,.del-list li { padding-left: 11px; position: relative; margin-bottom: 2px; font-size: 10.5px; color: var(--steel); line-height: 1.4; }
+.act-list li::before{content:'–';position:absolute;left:0;color:var(--mars)}
+.del-list li::before{content:'→';position:absolute;left:0;color:var(--mars);font-size:9px;top:1px}
+.val-cell { font-size: 10px; color: var(--slate); font-style: italic; line-height: 1.5; min-width: 135px; }
+
+/* ANIMS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+@keyframes slideIn { from{opacity:0;transform:translateX(-12px)} to{opacity:1;transform:translateX(0)} }
+.p1-inner > * { animation: fadeUp .65s ease both; }
+.p1-inner > *:nth-child(1){animation-delay:.1s} .p1-inner > *:nth-child(2){animation-delay:.22s}
+.p1-inner > *:nth-child(3){animation-delay:.34s} .p1-inner > *:nth-child(4){animation-delay:.44s}
+
+@media (max-width:900px) {
+  .p1-bar,.p1-inner{padding-left:28px;padding-right:28px}
+  .page-hdr,.intro-band,.arch-strip,.ctx-band,.crit-footer-band{padding-left:28px;padding-right:28px}
+  .ops-grid{padding:3px 28px;grid-template-columns:1fr}
+  .crit-grid{padding:3px 28px;grid-template-columns:1fr 1fr}
+  .sol-grid{padding:3px 28px 0;grid-template-columns:1fr}
+  .p4-bot{grid-template-columns:1fr;margin:3px 28px 0}
+  .p5-wrap{padding:14px 28px 0}
+  .p5-hdr,.page-footer{padding-left:28px;padding-right:28px}
+}
+@media (max-width:560px) {
+  .op-body{grid-template-columns:1fr}
+  .crit-grid{grid-template-columns:1fr}
+  .arch-flow{flex-direction:column;align-items:flex-start}
+}
+
+/* ════════════════════════════
+   PRINT — A4
+════════════════════════════ */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  html, body {
+    width: 297mm;
+    height: 210mm;
+    background: #000 !important;
+    padding: 4mm !important;
+    gap: 4mm !important;
+    display: block !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  .nav { display: none !important; }
+
+  .page {
+    width: 289mm !important;
+    max-width: 289mm !important;
+    min-height: 202mm !important;
+    height: 202mm !important;
+    margin: 0 auto !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    overflow: hidden !important;
+    border-radius: 3px !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .page:last-child {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  /* Scale down paddings for A4 */
+  .p1-bar, .p1-inner { padding-left: 32px !important; padding-right: 32px !important; }
+  .p1-inner { padding-top: 24px !important; padding-bottom: 20px !important; }
+  .page-hdr { padding: 16px 32px 12px !important; }
+  .intro-band { padding: 10px 32px !important; }
+  .ctx-band { padding: 10px 32px !important; }
+  .arch-strip { padding: 10px 32px !important; }
+  .crit-footer-band { padding: 10px 32px !important; }
+  .page-footer { padding: 8px 32px !important; }
+  .p5-hdr { padding: 14px 32px 10px !important; }
+  .p5-wrap { padding: 10px 32px 0 !important; }
+  .p4-bot { margin: 3px 32px 0 !important; }
+
+  /* Tighten grids */
+  .ops-grid { padding: 3px 32px 3px !important; gap: 2px !important; }
+  .crit-grid { padding: 3px 32px 3px !important; gap: 2px !important; grid-template-columns: repeat(3,1fr) !important; }
+  .sol-grid  { padding: 3px 32px 0 !important; gap: 2px !important; }
+
+  /* Scale fonts */
+  .p1-headline { font-size: 36px !important; margin-bottom: 14px !important; }
+  .p1-context { margin-bottom: 14px !important; padding: 10px 14px !important; }
+  .p1-context p { font-size: 12px !important; }
+  .p1-criteria-row { margin-bottom: 14px !important; gap: 5px !important; }
+  .section-title { font-size: 20px !important; }
+  .ctx-n { font-size: 22px !important; }
+
+  /* Cards */
+  .op-card { padding: 12px 14px 10px !important; }
+  .op-title { font-size: 13px !important; margin-bottom: 7px !important; }
+  .op-list li { font-size: 9.5px !important; }
+  .op-impact { padding: 5px 8px !important; margin: 6px -14px -10px !important; }
+  .op-crit { margin-top: 6px !important; font-size: 7.5px !important; padding: 2px 7px !important; }
+
+  .cc { padding: 12px 12px 10px !important; }
+  .cc-title { font-size: 13px !important; }
+  .cc-why { font-size: 9.5px !important; margin-bottom: 8px !important; }
+  .cc-conds li { font-size: 9.5px !important; }
+  .cc-verdict { font-size: 9px !important; padding: 4px 8px !important; margin-top: 8px !important; }
+  .cc-ghost { font-size: 52px !important; }
+
+  .sc { padding: 12px 12px 10px !important; }
+  .sc-title { font-size: 14px !important; }
+  .sc-desc { font-size: 10px !important; margin-bottom: 8px !important; }
+  .sc-feats li { font-size: 9.5px !important; }
+  .sc-tags { gap: 4px !important; }
+
+  .why-band, .cta-band { padding: 14px 16px !important; }
+  .cta-q { font-size: 12px !important; margin-bottom: 10px !important; }
+  .why-txt { font-size: 10px !important; }
+
+  /* Table */
+  .p5-tbl { font-size: 9.5px !important; }
+  .p5-tbl thead th { padding: 6px 8px !important; font-size: 7px !important; }
+  .p5-tbl tbody td { padding: 6px 8px !important; }
+  .ph-name { font-size: 11px !important; }
+  .ph-time, .ph-crit { font-size: 7px !important; }
+  .act-list li, .del-list li { font-size: 9px !important; }
+  .val-cell { font-size: 9px !important; }
+  .focus-cell { font-size: 9.5px !important; }
+
+  /* Arch strip */
+  .arch-node { padding: 5px 9px !important; font-size: 9.5px !important; }
+  .arch-flow { gap: 5px !important; }
+
+  /* Animations off */
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .print-btn { display: none !important; }
+}
+
+/* Print button */
+.print-btn {
+  position: fixed; left: 22px; bottom: 28px; z-index: 300;
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 18px;
+  background: rgba(200,16,46,0.1);
+  border: 1px solid rgba(200,16,46,0.32);
+  border-radius: 4px;
+  color: rgba(240,244,247,0.72);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.print-btn:hover {
+  background: rgba(200,16,46,0.22);
+  border-color: rgba(200,16,46,0.6);
+  color: rgba(240,244,247,0.95);
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#p1" class="active" title="Cover"></a>
+  <a href="#p2" title="The Problem"></a>
+  <a href="#p3" title="Winning Criteria"></a>
+  <a href="#p4" title="AI Solution"></a>
+  <a href="#p5" title="Delivery Roadmap"></a>
+</nav>
+
+<button onclick="window.print()" class="print-btn">&#x2399; Print / Export PDF</button>
+
+<!-- ══ PAGE 1 — COVER ══ -->
+<section class="page" id="p1">
+  <div class="p1-grid"></div>
+  <div class="p1-glow"></div>
+  <div class="p1-bar">
+    <div class="bc-wordmark">
+      <div class="bc-icon"></div>
+      <span class="bc-name">Mars Wrigley Australia</span>
+    </div>
+    <div class="arm-tag">ARM Hub · Confidential Advisory</div>
+  </div>
+  <div class="p1-inner">
+    <div>
+      <div class="pov-label">Point of View</div>
+      <h1 class="p1-headline">Finance Automation &amp;<br><em>AI-Driven Efficiency</em><br>at Scale</h1>
+      <div class="p1-context">
+        <p>At AUD $1.8B revenue, with a lean Australian finance team carrying both the priority and the challenge of automation, the next phase of value creation does not require new systems. It requires intelligence embedded into the workflows that already exist — with measurable ROI inside 12 months.</p>
+      </div>
+      <div class="p1-criteria-row">
+        <div class="crit-pill"><span class="crit-pill-num">C1</span> Measurable ROI &lt;12 months</div>
+        <div class="crit-pill"><span class="crit-pill-num">C2</span> Manual Process Elimination</div>
+        <div class="crit-pill"><span class="crit-pill-num">C3</span> Governance &amp; Control</div>
+        <div class="crit-pill"><span class="crit-pill-num">C4</span> FX Visibility</div>
+        <div class="crit-pill"><span class="crit-pill-num">C5</span> Faster Reporting</div>
+        <div class="crit-pill"><span class="crit-pill-num">C6</span> Cost Optimisation</div>
+      </div>
+      <div class="p1-recipient">
+        Prepared for
+        <strong>Mr Duncan Webster</strong>
+        Chief Financial Officer · Mars Wrigley Australia
+      </div>
+    </div>
+    <div class="p1-foot">
+      <span class="p1-pg">01 / 05</span>
+      <span class="p1-pg">ARM Hub · Finance Advisory</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE 2 — THE PROBLEM ══ -->
+<section class="page" id="p2">
+  <div class="page-hdr dark">
+    <div class="section-eyebrow">Understanding the Finance Function Challenge</div>
+    <h2 class="section-title">Four Friction Points Holding <em>Mars Wrigley AU Back</em></h2>
+  </div>
+  <div class="intro-band light">
+    <p>A $1.8B FMCG business with a lean Australian finance team faces a structural tension: growing transactional complexity — across AP, procurement, FX and reporting — managed largely through manual effort. When automation is simultaneously the #1 priority and the #1 challenge, the cost of inaction is not theoretical. It is measurable.</p>
+  </div>
+  <div class="ctx-band">
+    <div class="ctx-s"><div class="ctx-n">$1.8B</div><div class="ctx-l">AU Revenue</div></div>
+    <div class="ctx-div"></div>
+    <div class="ctx-s"><div class="ctx-n">~1,000</div><div class="ctx-l">AU Employees</div></div>
+    <div class="ctx-div"></div>
+    <div class="ctx-s"><div class="ctx-n">$7–10M</div><div class="ctx-l">Finance Tech Budget</div></div>
+    <div class="ctx-div"></div>
+    <div class="ctx-s"><div class="ctx-n">#1</div><div class="ctx-l">Priority: Automation</div></div>
+    <div class="ctx-div"></div>
+    <div class="ctx-s"><div class="ctx-n">#1</div><div class="ctx-l">Challenge: Automation</div></div>
+    <div class="ctx-div"></div>
+    <div class="ctx-s"><div class="ctx-n">In-House</div><div class="ctx-l">FX Management</div></div>
+  </div>
+
+  <div class="ops-grid">
+    <div class="op-card">
+      <div class="op-num">01</div>
+      <div class="op-label">Problem 01 · Data</div>
+      <div class="op-title">Fragmented Data &amp; Limited Management Visibility</div>
+      <div class="op-body">
+        <div>
+          <div class="op-col-label">Root Causes</div>
+          <ul class="op-list">
+            <li>Multiple platforms, siloed data flows</li>
+            <li>Manual aggregation for board reports</li>
+            <li>No unified view across cost centres</li>
+            <li>Inconsistent KPI definitions across systems</li>
+          </ul>
+        </div>
+        <div>
+          <div class="op-col-label">Business Consequence</div>
+          <ul class="op-list">
+            <li>Labour-intensive financial reporting cycles</li>
+            <li>Delayed variance detection</li>
+            <li>CFO blind spots between reporting periods</li>
+            <li>Decisions made on stale or incomplete data</li>
+          </ul>
+        </div>
+      </div>
+      <div class="op-crit">Winning Criteria Linked: C5 — Faster, Higher-Quality Reporting</div>
+      <div class="op-impact">
+        <div class="op-impact-lbl">Cost of Inaction</div>
+        <ul><li>Reporting overhead</li><li>Missed cost signals</li><li>Slow decision cycles</li></ul>
+      </div>
+    </div>
+
+    <div class="op-card">
+      <div class="op-num">02</div>
+      <div class="op-label">Problem 02 · Processes</div>
+      <div class="op-title">High-Volume Manual Finance Processing</div>
+      <div class="op-body">
+        <div>
+          <div class="op-col-label">Root Causes</div>
+          <ul class="op-list">
+            <li>AP/AR workflows still manually handled</li>
+            <li>Invoice processing bottlenecks</li>
+            <li>Procurement approvals via email chains</li>
+            <li>Reconciliation cycles absorbing capacity</li>
+          </ul>
+        </div>
+        <div>
+          <div class="op-col-label">Business Consequence</div>
+          <ul class="op-list">
+            <li>Finance team time lost to transactional work</li>
+            <li>Higher error rates in high-volume processing</li>
+            <li>Reduced capacity for strategic analysis</li>
+            <li>Scaling requires headcount, not efficiency</li>
+          </ul>
+        </div>
+      </div>
+      <div class="op-crit">Winning Criteria Linked: C1 ROI + C2 Manual Elimination</div>
+      <div class="op-impact">
+        <div class="op-impact-lbl">Cost of Inaction</div>
+        <ul><li>Rising transaction cost</li><li>Error &amp; rework burden</li><li>Talent opportunity cost</li></ul>
+      </div>
+    </div>
+
+    <div class="op-card">
+      <div class="op-num">03</div>
+      <div class="op-label">Problem 03 · Risk</div>
+      <div class="op-title">FX Exposure &amp; Cost Control Gaps</div>
+      <div class="op-body">
+        <div>
+          <div class="op-col-label">Root Causes</div>
+          <ul class="op-list">
+            <li>FX managed in-house without AI monitoring</li>
+            <li>Manual tracking of rate exposure windows</li>
+            <li>Non-salary cost categories under-scrutinised</li>
+            <li>No automated alerting on threshold breaches</li>
+          </ul>
+        </div>
+        <div>
+          <div class="op-col-label">Business Consequence</div>
+          <ul class="op-list">
+            <li>Timing risk in in-house FX decisions</li>
+            <li>Reactive rather than proactive cost management</li>
+            <li>Budget overruns identified after the fact</li>
+            <li>Margin erosion from undetected cost drift</li>
+          </ul>
+        </div>
+      </div>
+      <div class="op-crit">Winning Criteria Linked: C4 — FX Visibility &amp; Risk Management</div>
+      <div class="op-impact">
+        <div class="op-impact-lbl">Cost of Inaction</div>
+        <ul><li>FX timing losses</li><li>Margin leakage</li><li>Budget overrun risk</li></ul>
+      </div>
+    </div>
+
+    <div class="op-card">
+      <div class="op-num">04</div>
+      <div class="op-label">Problem 04 · Maturity</div>
+      <div class="op-title">Low Data Maturity &amp; Governance Gaps</div>
+      <div class="op-body">
+        <div>
+          <div class="op-col-label">Root Causes</div>
+          <ul class="op-list">
+            <li>Finance data not structured for analytics</li>
+            <li>No single source of truth for KPIs</li>
+            <li>AI and RPA not embedded in workflows</li>
+            <li>Audit trails incomplete for AI-assisted actions</li>
+          </ul>
+        </div>
+        <div>
+          <div class="op-col-label">Business Consequence</div>
+          <ul class="op-list">
+            <li>Limited scenario modelling and forecasting</li>
+            <li>Governance concerns slow automation adoption</li>
+            <li>SaaS and licence spend not optimised</li>
+            <li>Finance perceived as cost centre, not partner</li>
+          </ul>
+        </div>
+      </div>
+      <div class="op-crit">Winning Criteria Linked: C3 Governance + C6 Cost Optimisation</div>
+      <div class="op-impact">
+        <div class="op-impact-lbl">Cost of Inaction</div>
+        <ul><li>Compliance exposure</li><li>Structural cost bleed</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer" style="margin-top:3px">
+    <div class="pf-left"><div class="pf-icon"></div><span style="text-transform:uppercase;letter-spacing:.18em">Mars Wrigley Australia</span></div>
+    <span>ARM Hub · Point of View</span><span>02 / 05</span>
+  </div>
+</section>
+
+<!-- ══ PAGE 3 — WINNING CRITERIA ══ -->
+<section class="page" id="p3">
+  <div class="page-hdr dark-lt">
+    <div class="section-eyebrow">What Defines a Successful Engagement</div>
+    <h2 class="section-title">Six Criteria That Will Determine <em>Whether This Wins</em></h2>
+  </div>
+  <div class="intro-band dark">
+    <p>These are not aspirational outcomes. They are the precise conditions under which an AI and automation engagement will be approved, adopted and expanded. Each has a defined winning condition — and a clear consequence if unmet.</p>
+  </div>
+
+  <div class="crit-grid">
+
+    <div class="cc">
+      <div class="cc-ghost">1</div>
+      <div class="cc-idx">C1 · ROI</div>
+      <div class="cc-title">Measurable Automation ROI Within 12 Months</div>
+      <div class="cc-why">Automation is both the #1 priority and #1 challenge. If the return cannot be quantified, it will not progress.</div>
+      <ul class="cc-conds">
+        <li>Documented baseline of manual effort in FTE hours or direct cost</li>
+        <li>Quantified hard savings — not productivity uplift language</li>
+        <li>Payback period explicitly under 12 months with clear methodology</li>
+        <li>Monthly ROI tracking from pilot commencement</li>
+      </ul>
+      <div class="cc-verdict">No ROI case = no approval. Start with the numbers.</div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-ghost">2</div>
+      <div class="cc-idx">C2 · Process</div>
+      <div class="cc-title">Reduction of Manual Finance Processing at Scale</div>
+      <div class="cc-why">Running a transaction-heavy 1,000-person FMCG operation means every manual step eliminated compounds into material savings.</div>
+      <ul class="cc-conds">
+        <li>Eliminate repetitive journal entries and manual invoice matching</li>
+        <li>Automate reconciliation — exception-only human review</li>
+        <li>Reduce reporting preparation effort by a measurable percentage</li>
+        <li>Lower dependency on spreadsheet-based consolidation</li>
+      </ul>
+      <div class="cc-verdict">Must be operationally tangible — not conceptual AI.</div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-ghost">3</div>
+      <div class="cc-idx">C3 · Governance</div>
+      <div class="cc-title">Strengthened Financial Governance &amp; Control</div>
+      <div class="cc-why">As CFO reporting to the GM, risk exposure matters as much as efficiency. Automation without control will be rejected outright.</div>
+      <ul class="cc-conds">
+        <li>Full audit trail of all AI-assisted finance actions</li>
+        <li>Human-in-the-loop controls at defined decision boundaries</li>
+        <li>SOX-compatible architecture with explainable AI outputs</li>
+        <li>Documented AI-vs-finance boundary for every automated workflow</li>
+      </ul>
+      <div class="cc-verdict">Automation without control is a dealbreaker.</div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-ghost">4</div>
+      <div class="cc-idx">C4 · FX</div>
+      <div class="cc-title">Improved FX Visibility &amp; Risk Management</div>
+      <div class="cc-why">FX is managed entirely in-house — a material exposure area where AI monitoring can reduce timing risk with direct P&amp;L impact.</div>
+      <ul class="cc-conds">
+        <li>Real-time FX exposure dashboard integrated with treasury data</li>
+        <li>Automated alerts on rate movement threshold breaches</li>
+        <li>Scenario modelling for hedging and timing decisions</li>
+        <li>Measurable reduction in volatility surprises quarter on quarter</li>
+      </ul>
+      <div class="cc-verdict">If AI cannot improve treasury intelligence, it is incomplete.</div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-ghost">5</div>
+      <div class="cc-idx">C5 · Reporting</div>
+      <div class="cc-title">Faster, Higher-Quality Financial Reporting</div>
+      <div class="cc-why">Interest in Financial Reporting &amp; Data Analytics is explicit. Speed and accuracy translate directly to executive credibility with the GM and board.</div>
+      <ul class="cc-conds">
+        <li>Measurable reduction in month-end close duration</li>
+        <li>AI-generated variance commentary — not manual write-ups</li>
+        <li>Automated anomaly detection surfaced before sign-off</li>
+        <li>Cleaner, faster board-level reporting packs</li>
+      </ul>
+      <div class="cc-verdict">Speed + accuracy = executive credibility.</div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-ghost">6</div>
+      <div class="cc-idx">C6 · Cost</div>
+      <div class="cc-title">Sustainable Cost Optimisation — Non-Salary &amp; Structural</div>
+      <div class="cc-why">A family-owned business thinks in generations. Long-term margin protection, not short-term cuts. This is structural efficiency designed to compound.</div>
+      <ul class="cc-conds">
+        <li>AI-driven spend categorisation and recurring inefficiency detection</li>
+        <li>Reduction in SaaS and licence waste through utilisation analytics</li>
+        <li>Opex optimisation without requiring ERP replacement</li>
+        <li>Quarterly cost trend tracking with AI-generated insight</li>
+      </ul>
+      <div class="cc-verdict">Long-term margin protection, not short-term cuts.</div>
+    </div>
+
+  </div>
+
+  <div class="crit-footer-band">
+    <div class="cfb-icon">✓</div>
+    <div class="cfb-text">Each of the six criteria has a direct solution mapping on Page 4 — and a measurable delivery milestone in the roadmap. Nothing in this engagement is proposed without a clear line back to one of these winning conditions.</div>
+  </div>
+
+  <div class="page-footer">
+    <div class="pf-left"><div class="pf-icon"></div><span style="text-transform:uppercase;letter-spacing:.18em">Mars Wrigley Australia</span></div>
+    <span>ARM Hub · Point of View</span><span>03 / 05</span>
+  </div>
+</section>
+
+<!-- ══ PAGE 4 — AI SOLUTION ══ -->
+<section class="page" id="p4">
+  <div class="page-hdr dark-lt">
+    <div class="section-eyebrow">AI-Enabled Finance Automation</div>
+    <h2 class="section-title">Three Pillars of <em>Intelligent Finance</em> — Mapped to Winning Criteria</h2>
+  </div>
+  <div class="intro-band white">
+    <p>The recommended approach does not replace Mars Wrigley's existing systems. It introduces an intelligent automation layer — combining RPA, AI analytics and agentic workflows — that directly addresses each of the six winning criteria with operationally tangible, measurable capabilities.</p>
+  </div>
+
+  <div class="sol-grid">
+
+    <div class="sc">
+      <div class="sc-num">1</div>
+      <div class="sc-lbl">Pillar 01 · Automation</div>
+      <div class="sc-title">Intelligent Process Automation</div>
+      <div class="sc-desc">Deploy RPA and AI agents across the highest-volume, highest-friction finance workflows. Eliminate manual handling, generate a hard-dollar ROI case within 12 months, and embed governance controls from day one — with audit trails across every automated action.</div>
+      <ul class="sc-feats">
+        <li>Automated AP invoice ingestion, matching &amp; exception routing</li>
+        <li>AI-assisted reconciliation — exception-only human review</li>
+        <li>Procurement approval workflow automation aligned to SOX</li>
+        <li>RPA for high-volume journal posting and data entry elimination</li>
+        <li>Baseline-to-outcome ROI tracker operational from pilot week one</li>
+      </ul>
+      <div class="sc-tags">
+        <span class="stag">C1 ROI</span>
+        <span class="stag">C2 Manual Elimination</span>
+        <span class="stag">C3 Governance</span>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-num">2</div>
+      <div class="sc-lbl">Pillar 02 · Intelligence</div>
+      <div class="sc-title">AI-Powered Cost &amp; FX Intelligence</div>
+      <div class="sc-desc">Build a unified financial data layer connecting existing platforms. Deliver real-time FX exposure monitoring, variance analysis and cost trend alerts — giving the CFO continuous line-of-sight without manual assembly. AI-generated commentary replaces analyst effort in reporting cycles.</div>
+      <ul class="sc-feats">
+        <li>Real-time FX exposure dashboard with threshold-triggered alerts</li>
+        <li>FX scenario modelling to support in-house hedging decisions</li>
+        <li>AI-generated variance commentary embedded in close workflows</li>
+        <li>Non-salary spend categorisation with recurring inefficiency detection</li>
+        <li>SaaS licence utilisation analytics to surface cost optimisation opportunities</li>
+      </ul>
+      <div class="sc-tags">
+        <span class="stag">C4 FX</span>
+        <span class="stag">C5 Reporting</span>
+        <span class="stag steel">C6 Cost</span>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-num">3</div>
+      <div class="sc-lbl">Pillar 03 · Governance</div>
+      <div class="sc-title">Controlled Deployment &amp; Durable Governance</div>
+      <div class="sc-desc">Every automation is deployed with a defined control framework. Human-in-the-loop thresholds, explainable AI outputs and full audit trail architecture ensure governance is embedded from day one — not added as an afterthought. Designed for SOX compatibility from the outset.</div>
+      <ul class="sc-feats">
+        <li>Documented AI-vs-finance decision boundary for every workflow</li>
+        <li>Full audit trail architecture across all AI-assisted finance actions</li>
+        <li>SOX-compatible design with AI output explainability built in</li>
+        <li>Human review triggers at defined risk and materiality thresholds</li>
+        <li>Governance dashboard: AI action log, override rates, exception volumes</li>
+      </ul>
+      <div class="sc-tags">
+        <span class="stag">C3 Governance</span>
+        <span class="stag steel">C1 ROI Credibility</span>
+        <span class="stag gold">C6 Structural</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="arch-strip">
+    <div class="arch-lbl">How the Architecture Connects</div>
+    <div class="arch-flow">
+      <div class="arch-node">ERP / Finance Systems</div>
+      <div class="arch-arr">→</div>
+      <div class="arch-node">AP &amp; Procurement Platforms</div>
+      <div class="arch-arr">→</div>
+      <div class="arch-node">FX &amp; Treasury Data</div>
+      <div class="arch-arr">→</div>
+      <div class="arch-node hi">RPA + AI Automation Layer</div>
+      <div class="arch-arr">→</div>
+      <div class="arch-node">Governance &amp; Audit Trail</div>
+      <div class="arch-arr">→</div>
+      <div class="arch-node hi">CFO Intelligence Dashboard</div>
+    </div>
+  </div>
+
+  <div class="p4-bot">
+    <div class="why-band">
+      <div class="why-tag">Why This Approach, Why Now</div>
+      <div class="why-item"><div class="why-dot"></div><div class="why-txt">Automation is the #1 priority and #1 challenge simultaneously — that alignment rarely survives without action</div></div>
+      <div class="why-item"><div class="why-dot"></div><div class="why-txt">FMCG finance peers are moving fast on AI; the window for first-mover advantage is narrowing</div></div>
+      <div class="why-item"><div class="why-dot"></div><div class="why-txt">FX managed in-house creates a near-term, high-value AI use case with direct, measurable P&amp;L impact</div></div>
+      <div class="why-item"><div class="why-dot"></div><div class="why-txt">Lean AU team means every hour recovered from manual work has outsized strategic value</div></div>
+      <div class="why-item"><div class="why-dot"></div><div class="why-txt">Mars' family-owned culture demands durability — built to compound in value, not just to impress</div></div>
+    </div>
+    <div class="cta-band">
+      <div class="cta-q">For a family-owned business built to think in generations, the measure of this engagement is not the speed of deployment — it is the durability of the return. Every capability proposed is designed to compound in value, not depreciate.</div>
+      <div class="cta-a">Proposed Next Step: Diagnostic Engagement →</div>
+    </div>
+  </div>
+
+  <div class="page-footer" style="margin-top:3px">
+    <div class="pf-left"><div class="pf-icon"></div><span style="text-transform:uppercase;letter-spacing:.18em">Mars Wrigley Australia</span></div>
+    <span>ARM Hub · Point of View</span><span>04 / 05</span>
+  </div>
+</section>
+
+<!-- ══ PAGE 5 — DELIVERY ROADMAP ══ -->
+<section class="page" id="p5">
+  <div class="p5-hdr">
+    <div class="p5-ey">Finance Automation Delivery Roadmap</div>
+    <div class="p5-ti">Structured Path from Diagnostic to Durable, Measurable Impact</div>
+    <div class="p5-su">Six phases — each anchored to a winning criterion, with defined activities, deliverables and value metrics</div>
+  </div>
+
+  <div class="p5-wrap">
+    <table class="p5-tbl">
+      <thead>
+        <tr>
+          <th style="width:16%">Phase</th>
+          <th style="width:10%">Focus</th>
+          <th style="width:27%">Key Activities</th>
+          <th style="width:21%">Key Deliverables</th>
+          <th style="width:26%">Value Measurement</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr>
+          <td class="ph-cell">
+            <span class="ph-num">1</span>
+            <span class="ph-name">Finance Automation Diagnostic</span>
+            <span class="ph-time">Weeks 1–4</span>
+            <span class="ph-crit">C1 · C2 · Baseline</span>
+          </td>
+          <td class="focus-cell">Map and quantify current-state friction</td>
+          <td><ul class="act-list">
+            <li>Map AP/AR, procurement, close and FX workflows end-to-end</li>
+            <li>Quantify manual process volumes, cycle times and error rates</li>
+            <li>Assess data maturity and audit trail completeness across platforms</li>
+            <li>Identify FX monitoring gaps and non-salary cost blind spots</li>
+          </ul></td>
+          <td><ul class="del-list">
+            <li>Process friction heatmap</li>
+            <li>Baseline cost &amp; cycle metrics</li>
+            <li>Data maturity scorecard</li>
+          </ul></td>
+          <td class="val-cell">Manual intervention rate per process; AP cycle time; FTE hours in reportable reconciliation tasks</td>
+        </tr>
+
+        <tr>
+          <td class="ph-cell">
+            <span class="ph-num">2</span>
+            <span class="ph-name">Business Case &amp; Use Case Prioritisation</span>
+            <span class="ph-time">Weeks 4–6</span>
+            <span class="ph-crit">C1 · Hard ROI Definition</span>
+          </td>
+          <td class="focus-cell">Define the ROI case before building anything</td>
+          <td><ul class="act-list">
+            <li>Rank automation opportunities by hard savings, speed to value and implementation risk</li>
+            <li>Build detailed financial business case for top 3 use cases</li>
+            <li>Establish baseline-to-target KPIs including explicit payback period</li>
+          </ul></td>
+          <td><ul class="del-list">
+            <li>Prioritised use case shortlist</li>
+            <li>Annualised savings estimate per case</li>
+            <li>KPI &amp; ROI measurement framework</li>
+          </ul></td>
+          <td class="val-cell">Projected annualised hard savings; FTE hours reclaimed per month; payback period confirmed under 12 months</td>
+        </tr>
+
+        <tr>
+          <td class="ph-cell">
+            <span class="ph-num">3</span>
+            <span class="ph-name">Governance Framework &amp; Automation Design</span>
+            <span class="ph-time">Weeks 6–10</span>
+            <span class="ph-crit">C3 · Governance First</span>
+          </td>
+          <td class="focus-cell">Design controls before deployment</td>
+          <td><ul class="act-list">
+            <li>Define AI-vs-finance decision boundaries for each workflow</li>
+            <li>Design audit trail architecture and human-in-the-loop trigger logic</li>
+            <li>Confirm SOX-compatibility and document explainability approach</li>
+            <li>Architect unified finance data model for reporting and FX intelligence</li>
+          </ul></td>
+          <td><ul class="del-list">
+            <li>Governance &amp; control framework</li>
+            <li>Target-state workflow maps</li>
+            <li>Data architecture blueprint</li>
+          </ul></td>
+          <td class="val-cell">Decision boundary coverage across all workflows; audit trail completeness; human override logic validated</td>
+        </tr>
+
+        <tr class="gb">
+          <td class="ph-cell">
+            <span class="ph-num">4</span>
+            <span class="ph-name">Pilot — Automation &amp; FX Intelligence</span>
+            <span class="ph-time">Weeks 10–18</span>
+            <span class="ph-crit">C2 · C4 · Live Validation</span>
+          </td>
+          <td class="focus-cell">Deploy and prove first capabilities</td>
+          <td><ul class="act-list">
+            <li>Deploy RPA on highest-volume AP or reconciliation workflow</li>
+            <li>Activate real-time FX monitoring with threshold-based alerts</li>
+            <li>Launch governance dashboard — AI action log, overrides, exceptions</li>
+            <li>Measure and report pilot results vs baseline fortnightly</li>
+          </ul></td>
+          <td><ul class="del-list">
+            <li>Live RPA deployment with audit trail</li>
+            <li>FX exposure &amp; alert dashboard</li>
+            <li>Governance control dashboard</li>
+            <li>Pilot impact report</li>
+          </ul></td>
+          <td class="val-cell">AP processing time reduction; manual interventions eliminated; FX alerts actioned vs missed; ROI vs projection</td>
+        </tr>
+
+        <tr>
+          <td class="ph-cell">
+            <span class="ph-num">5</span>
+            <span class="ph-name">Reporting &amp; Cost Intelligence Activation</span>
+            <span class="ph-time">Months 5–7</span>
+            <span class="ph-crit">C5 · C6 · Intelligence Layer</span>
+          </td>
+          <td class="focus-cell">Deliver real-time financial intelligence</td>
+          <td><ul class="act-list">
+            <li>Deploy CFO executive dashboard with automated variance commentary</li>
+            <li>Automate month-end management reporting pack assembly</li>
+            <li>Activate non-salary spend analytics and SaaS licence utilisation tracking</li>
+            <li>Enable AI-generated anomaly detection ahead of close sign-off</li>
+          </ul></td>
+          <td><ul class="del-list">
+            <li>CFO intelligence dashboard</li>
+            <li>Automated reporting outputs</li>
+            <li>Cost analytics &amp; licence optimisation module</li>
+          </ul></td>
+          <td class="val-cell">Reporting preparation hours saved; period-end to GM report delivery time; non-salary cost savings identified</td>
+        </tr>
+
+        <tr>
+          <td class="ph-cell">
+            <span class="ph-num">6</span>
+            <span class="ph-name">Value Realisation &amp; Structural Scaling</span>
+            <span class="ph-time">Months 7–12</span>
+            <span class="ph-crit">C1 · C6 · Proven &amp; Scaled</span>
+          </td>
+          <td class="focus-cell">Prove the full ROI case and scale</td>
+          <td><ul class="act-list">
+            <li>Publish full Value Realisation Report: baseline vs actual across all 6 criteria</li>
+            <li>Introduce AI-assisted rolling forecasting and scenario modelling</li>
+            <li>Define Phase 2 expansion roadmap across additional finance workflows</li>
+            <li>Embed automation governance into ongoing finance operating model</li>
+          </ul></td>
+          <td><ul class="del-list">
+            <li>Value Realisation Report (all 6 criteria)</li>
+            <li>Forecasting capability deployment</li>
+            <li>Phase 2 expansion roadmap</li>
+          </ul></td>
+          <td class="val-cell">Total annualised hard savings; FTE hours reclaimed; payback period achieved; CFO time shifted from operational to strategic activity</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <div class="page-footer" style="margin-top:14px">
+    <div class="pf-left"><div class="pf-icon"></div><span style="text-transform:uppercase;letter-spacing:.18em">Mars Wrigley Australia</span></div>
+    <span>ARM Hub · Point of View</span><span>05 / 05</span>
+  </div>
+</section>
+
+<script>
+  const pages = document.querySelectorAll('.page');
+  const dots  = document.querySelectorAll('.nav a');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        dots.forEach(d => d.classList.remove('active'));
+        const dot = document.querySelector(`.nav a[href="#${e.target.id}"]`);
+        if (dot) dot.classList.add('active');
+      }
+    });
+  }, { threshold: 0.5 });
+  pages.forEach(p => io.observe(p));
+</script>
+</body>
+</html>
